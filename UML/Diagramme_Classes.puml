@@ -1,0 +1,91 @@
+@startuml Diagramme_Classes
+
+' Classes abstraites
+abstract class Document {
+    - identifiant: String
+    - titre: String
+    - auteur: String
+    - anneePublication: int
+    - disponible: boolean
+    + getIdentifiant(): String
+    + getTitre(): String
+    + getAuteur(): String
+    + getAnneePublication(): int
+    + isDisponible(): boolean
+    + setDisponible(disponible: boolean): void
+}
+
+abstract class Utilisateur {
+    - identifiant: String
+    - nom: String
+    - email: String
+    + getIdentifiant(): String
+    + getNom(): String
+    + getEmail(): String
+}
+
+' Classes Document filles
+class Livre {
+    - nombrePages: int
+    - genre: String
+}
+
+class Magazine {
+    - numeroEdition: int
+    - moisPublication: String
+}
+
+class Memoire {
+    - niveau: String
+    - encadrant: String
+}
+
+' Classes Utilisateur filles
+class Etudiant {
+    - filiere: String
+    - niveau: String
+}
+
+class Enseignant {
+    - departement: String
+    - specialite: String
+}
+
+' Classes services
+class Emprunt {
+    - utilisateur: Utilisateur
+    - document: Document
+    - dateEmprunt: LocalDate
+    - dateRetourPrevue: LocalDate
+}
+
+class BibliothequeService {
+    - gestionDocuments: Gestionnaire<Document>
+    - gestionUtilisateurs: Gestionnaire<Utilisateur>
+    - emprunts: ArrayList<Emprunt>
+    - emailsUtilisateurs: HashSet<String>
+}
+
+class Gestionnaire<T> {
+    - elements: ArrayList<T>
+    + ajouter(element: T): void
+    + supprimer(element: T): void
+    + getElements(): ArrayList<T>
+}
+
+' Héritage
+Document <|-- Livre
+Document <|-- Magazine
+Document <|-- Memoire
+
+Utilisateur <|-- Etudiant
+Utilisateur <|-- Enseignant
+
+' Associations
+Emprunt "1" *-- "1" Utilisateur
+Emprunt "1" *-- "1" Document
+
+BibliothequeService "1" *-- "1" Gestionnaire
+BibliothequeService "1" *-- "*" Emprunt
+
+@enduml
