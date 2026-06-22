@@ -49,6 +49,7 @@ Application console permettant de gérer:
 3. **UtilisateurIntrouvableException**: Utilisateur non trouvé
 4. **EmpruntImpossibleException**: Erreur lors de l'emprunt
 5. **EmailDejaExisteException**: Email déjà utilisé par un utilisateur
+   c'est Gestion des cas d'erreur: documents non trouvés, indisponibles, emails dupliqués.
 
 ## 6. Organisation en packages
 
